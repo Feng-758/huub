@@ -572,9 +572,9 @@ checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
 
 [[package]]
 name = "pindakaas"
-version = "0.2.3"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a97e70d3616dfd92944fc9a6a073c2d71d7acb053d15c2810bdaf09722c4e66e"
+checksum = "6ca5ffdc76d527a159c4994f87f73fda5e0d550d77d806e419661a9dd0722143"
 dependencies = [
  "itertools",
  "pindakaas-cadical",
@@ -584,9 +584,9 @@ dependencies = [
 
 [[package]]
 name = "pindakaas-cadical"
-version = "0.2.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35b5953b3a39fb76295a071893cfec5031c35b37cdd744dae3ad7f6395e8cfc4"
+checksum = "9d00690c1348d47c7673318fb910fa9f5a9f1c4d139c1d1ce490bef3ce23d488"
 dependencies = [
  "cc",
 ]
