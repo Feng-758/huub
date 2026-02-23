@@ -50,3 +50,6 @@ type IntVal = i64;
 /// Type alias for a signal given by callbacks to the [`Solver`](solver::Solver)
 /// to indicate whether it should terminate.
 pub type TerminationSignal = TermSignal;
+
+/// Practice by FH for nocq.
+pub mod parity;

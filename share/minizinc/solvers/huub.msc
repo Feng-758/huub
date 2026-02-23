@@ -4,9 +4,9 @@
   "id": "solutions.huub",
   "tags": ["int", "bool", "sat", "lcg"],
   "inputType": "JSON",
-  "executable": "../../../bin/huub",
-  "mznlib": "../huub",
-  "stdFlags": ["-a", "-i", "-f", "-s", "-t", "-v"],
+  "executable": "/Users/clarence/monash/Research/Codes/huub/target/debug/huub",
+  "mznlib": "/Users/clarence/monash/Research/Codes/huub/share/minizinc/huub",
+  "stdFlags": ["-a","-s","-f","-t"],
   "extraFlags": [
     ["--conditioning","Whether to enable the globally blocked clause elimination","bool:false:true","false"],
     ["--inprocessing","Whether to enable inprocessing techniques","bool:false:true","false"],
