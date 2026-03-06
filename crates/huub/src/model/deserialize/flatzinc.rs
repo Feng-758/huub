@@ -43,6 +43,7 @@ use crate::{
 /// FH nocq practice
 use crate::parity::game::{Game, RewardType};
 use crate::parity::no_opponent_cycle::NoOpponentCycle;
+use crate::parity::no_opponent_cycle_with_int::NoOpponentCycleWithInt;
 
 /// Domain assumed for integer decision variables that do not have a domain
 /// definition.
@@ -1906,9 +1907,9 @@ where
 						});
 					}
 				}
-				// FH nocq practice.
+				// FH noc practice.
 				// ----------------------------------------------------------------------------------------------------------- //
-				"huub_nocq" => {
+				"huub_noc" => {
 					if let [
 						vertices,
 						edges,
@@ -1991,9 +1992,6 @@ where
 							reward,
 						);
 
-						// add 4 other constraints
-						
-
 						// 5 post propagator
 						self.prb.post_constraint(NoOpponentCycle {
 							vertices,
@@ -2002,13 +2000,106 @@ where
 						});
 					} else {
 						return Err(FlatZincError::InvalidNumArgs {
-							name: "huub_nocq",
+							name: "huub_noc",
 							found: c.args.len(),
 							expected: 9,
 						});
 					}
 				}
 				// ----------------------------------------------------------------------------------------------------------- //
+				// FH noc with interger practice.
+				// ----------------------------------------------------------------------------------------------------------- //
+				"huub_noc_int" => {
+					if let [
+						vertices,
+						owners,
+						priors,
+						sources,
+						targets,
+						weights,
+						init,
+						reward,
+					] = c.args.as_slice()
+					{
+						// 1 decision variables (change to var int arrays)
+						let vertices: Vec<_> = self
+							.arg_array(vertices)?
+							.iter()
+							.map(|l| self.lit_int(l))
+							.try_collect()?;
+
+						// 2 game data (par int arrays)
+						let owners: Vec<usize> = self
+							.arg_array(owners)?
+							.iter()
+							.map(|l| self.par_int(l).map(|x| x as usize))
+							.try_collect()?;
+
+						let priors: Vec<i64> = self
+							.arg_array(priors)?
+							.iter()
+							.map(|l| self.par_int(l))
+							.try_collect()?;
+
+						let sources: Vec<usize> = self
+							.arg_array(sources)?
+							.iter()
+							.map(|l| self.par_int(l).map(|x| x as usize))
+							.try_collect()?;
+
+						let targets: Vec<usize> = self
+							.arg_array(targets)?
+							.iter()
+							.map(|l| self.par_int(l).map(|x| x as usize))
+							.try_collect()?;
+
+						let weights: Vec<i64> = self
+							.arg_array(weights)?
+							.iter()
+							.map(|l| self.par_int(l))
+							.try_collect()?;
+
+						let init = self.arg_par_int(init)? as usize;
+						let reward_val = self.arg_par_int(reward)?;
+
+						// 3 convert reward int to RewardType
+						let reward = match reward_val {
+							0 => RewardType::Min,
+							1 => RewardType::Max,
+							_ => {
+								return Err(FlatZincError::InvalidArgumentType {
+									expected: "reward must be 0 (Min) or 1 (Max)",
+									found: format!("{reward_val}"),
+								});
+							}
+						};
+
+						// 4 build Game using existing constructor
+						let game = Game::new(
+							owners,
+							priors,
+							sources,
+							targets,
+							weights,
+							init,
+							reward,
+						);
+
+						// 5 post propagator
+						self.prb.post_constraint(NoOpponentCycleWithInt {
+							vertices,
+							game,
+						});
+					} else {
+						return Err(FlatZincError::InvalidNumArgs {
+							name: "huub_noc_int",
+							found: c.args.len(),
+							expected: 8,
+						});
+					}
+				}
+				// ----------------------------------------------------------------------------------------------------------- //
+
 				_ => return Err(FlatZincError::UnknownConstraint(c.id.to_string())),
 			}
 			for (i, used) in ann_used.iter().enumerate() {

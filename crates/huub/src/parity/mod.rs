@@ -1,8 +1,10 @@
 pub mod game;
 pub mod no_opponent_cycle;
+pub mod no_opponent_cycle_with_int;
 
 pub(crate) use game::{Game, RewardType};
 pub(crate) use no_opponent_cycle::NoOpponentCycle;
+pub(crate) use no_opponent_cycle_with_int::NoOpponentCycleWithInt;
 
 #[cfg(test)]
 mod tests {

@@ -1,4 +1,4 @@
-predicate huub_nocq(
+predicate huub_noc(
     array[int] of var bool: vertices,
     array[int] of var bool: edges,
     array[int] of int: owners,
@@ -10,7 +10,7 @@ predicate huub_nocq(
     int: reward
 );
 
-predicate fzn_nocq(
+predicate fzn_noc(
     array[int] of var bool: vertices,
     array[int] of var bool: edges,
     array[int] of int: owners,
@@ -21,5 +21,5 @@ predicate fzn_nocq(
     int: init,
     int: reward
 ) =
-    huub_nocq(vertices, edges, owners, priors, sources, targets, weights,
+    huub_noc(vertices, edges, owners, priors, sources, targets, weights,
               init, reward);
